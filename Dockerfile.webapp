@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    libpq-dev gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements_webapp.txt .
+RUN pip install --no-cache-dir -r requirements_webapp.txt
+
+COPY module2_detection/ ./module2_detection/
+
+WORKDIR /app/module2_detection/webapp
+
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

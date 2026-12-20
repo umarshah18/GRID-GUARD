@@ -36,6 +36,7 @@ class RedisStateManager:
                 'risk_score': float(risk_score),
                 'last_seen': datetime.utcnow().isoformat(),
                 'isolation_since': details.get('isolation_since') if details else None,
+                'ip': details.get('ip', '') if details else '',
                 'details': json.dumps(details) if details else '{}'
             }
             

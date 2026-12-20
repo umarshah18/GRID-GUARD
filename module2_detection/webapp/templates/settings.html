@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GRID GUARD — Settings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <a href="/dashboard" class="sidebar-brand">
+        <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 6v6c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V6L12 2z"/></svg></div>
+        <div class="brand-text"><h2>GRID GUARD</h2><span>Defense System</span></div>
+      </a>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Monitoring</div>
+        <a href="/dashboard" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+        <a href="/traffic" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Traffic Monitor</a>
+        <a href="/botnet" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Botnet Detection</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">System</div>
+        <a href="/sandbox" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Sandbox Env</a>
+        <a href="/ids-ips" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>IDS/IPS Responses</a>
+        <a href="/settings" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">S</div>
+        <div class="user-details"><span class="user-name">System Administrator</span><span class="user-role">Administrator</span></div>
+      </div>
+      <a href="/logout" class="btn btn-ghost btn-sm">Sign Out</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>Settings</h1>
+        <p>Configure detection thresholds, sandbox behaviour, and monitor system health.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-pill"><div class="status-dot"></div><span>System Online</span></div>
+      </div>
+    </div>
+
+    <div class="content-area" style="display:flex;flex-direction:column;gap:24px;padding:24px;">
+
+      <div id="toast" style="display:none;position:fixed;top:24px;right:24px;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.2);">Saved</div>
+
+      <!-- Section 1: Thresholds -->
+      <div class="card">
+        <div style="padding:20px 24px 0;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">Detection Thresholds</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;">Adjust the risk score boundaries for each response tier.</p>
+        </div>
+        <div style="padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="tcell t1b"><span class="tbadge g">Tier 1 — LOG</span>
+            <label>Max %</label><input type="number" id="t1_max" value="40" class="si"/>
+            <p class="td">Events below this score are only logged.</p></div>
+          <div class="tcell t2b"><span class="tbadge y">Tier 2 — ALERT</span>
+            <label>Min %</label><input type="number" id="t2_min" value="40" disabled class="si op"/>
+            <label>Max %</label><input type="number" id="t2_max" value="70" class="si"/>
+            <p class="td">Triggers email and webhook alerts.</p></div>
+          <div class="tcell t3b"><span class="tbadge o">Tier 3 — RATE LIMIT</span>
+            <label>Min %</label><input type="number" id="t3_min" value="70" disabled class="si op"/>
+            <label>Max %</label><input type="number" id="t3_max" value="90" class="si"/>
+            <p class="td">Applies iptables rate limiting.</p></div>
+          <div class="tcell t4b"><span class="tbadge r">Tier 4 — ISOLATE</span>
+            <label>Min %</label><input type="number" id="t4_min" value="90" disabled class="si op"/>
+            <label>Max %</label><input type="number" id="t4_max" value="100" disabled class="si op"/>
+            <p class="td">Full isolation — moved to sandbox VLAN.</p></div>
+        </div>
+        <div style="padding:16px 24px 24px;"><button class="btn btn-primary" onclick="saveThresholds()">Save Thresholds</button></div>
+      </div>
+
+      <!-- Section 3: Sandbox -->
+      <div class="card">
+        <div style="padding:20px 24px 0;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">Sandbox Settings</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;">Control how isolated meters are managed.</p>
+        </div>
+        <div style="padding:0 24px;display:flex;flex-direction:column;gap:12px;">
+          <div class="srow"><div><div class="sl">Auto-Release</div><div class="sd">Release meters when risk drops below threshold</div></div>
+            <label class="tgl"><input type="checkbox" id="auto_release" onchange="toggleAutoRelease(this)"/><span class="tgls"></span></label></div>
+          <div class="srow"><div style="flex:1;"><div class="sl">Auto-Release Threshold</div><div class="sd">Release when risk falls below this value</div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><input type="number" id="release_threshold" value="30" min="0" max="100" class="si" style="width:72px;" disabled/><span style="color:var(--text-muted);">%</span></div></div>
+          <div class="srow"><div style="flex:1;"><div class="sl">Max Meters in Sandbox</div><div class="sd">Maximum isolated meters allowed simultaneously</div></div>
+            <input type="number" id="max_sandbox" value="10" min="1" max="20" class="si" style="width:72px;"/></div>
+        </div>
+        <div style="padding:16px 24px 24px;"><button class="btn btn-primary" onclick="saveSandbox()">Save Sandbox Settings</button></div>
+      </div>
+
+      <!-- Section 5: System Status -->
+      <div class="card">
+        <div style="padding:20px 24px 0;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 4px;">System Status</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;">Live health of all system components.</p>
+        </div>
+        <div style="padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="stcard" id="status-redis"><div class="stic checking" id="ic-redis">⟳</div><div><div class="stn">Redis</div><div class="std" id="redis-detail">Checking...</div></div></div>
+          <div class="stcard" id="status-postgres"><div class="stic checking" id="ic-postgres">⟳</div><div><div class="stn">PostgreSQL</div><div class="std" id="postgres-detail">Checking...</div></div></div>
+          <div class="stcard" id="status-pipeline"><div class="stic checking" id="ic-pipeline">⟳</div><div><div class="stn">Response Pipeline</div><div class="std" id="pipeline-detail">Checking...</div></div></div>
+          <div class="stcard" id="status-meters"><div class="stic checking" id="ic-meters">⟳</div><div><div class="stn">Active Meters</div><div class="std" id="meters-detail">Checking...</div></div></div>
+        </div>
+        <div style="padding:16px 24px 24px;"><button class="btn btn-secondary" onclick="loadStatus()">↻ Refresh Status</button></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.tcell{padding:14px;border-radius:8px;background:var(--bg-secondary);display:flex;flex-direction:column;gap:6px;}
+.t1b{border-left:4px solid #22c55e;}.t2b{border-left:4px solid #f59e0b;}.t3b{border-left:4px solid #f97316;}.t4b{border-left:4px solid #ef4444;}
+.tbadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;width:fit-content;}
+.g{background:#dcfce7;color:#15803d;}.y{background:#fef3c7;color:#b45309;}.o{background:#ffedd5;color:#c2410c;}.r{background:#fee2e2;color:#b91c1c;}
+.si{padding:7px 10px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;font-size:14px;width:100%;box-sizing:border-box;}
+.si.op{opacity:.5;cursor:not-allowed;}.td{font-size:12px;color:var(--text-muted);margin:0;}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--bg-secondary);border-radius:8px;gap:16px;}
+.sl{font-weight:600;font-size:14px;}.sd{color:var(--text-muted);font-size:12px;margin-top:2px;}
+.tgl{position:relative;display:inline-block;width:48px;height:26px;}
+.tgl input{opacity:0;width:0;height:0;}
+.tgls{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#334155;border-radius:26px;transition:.3s;}
+.tgls:before{position:absolute;content:"";height:18px;width:18px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.3s;}
+input:checked+.tgls{background:#3b82f6;}input:checked+.tgls:before{transform:translateX(22px);}
+.stcard{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg-secondary);border-radius:8px;}
+.stic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;}
+.stic.checking{background:#1e293b;color:#94a3b8;}.stic.ok{background:#dcfce7;color:#16a34a;}.stic.err{background:#fee2e2;color:#dc2626;}
+.stn{font-weight:600;font-size:14px;}.std{font-size:12px;color:var(--text-muted);margin-top:2px;}
+label{font-size:13px;color:var(--text-muted);}
+</style>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+</body>
+</html>

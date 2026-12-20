@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+pcaps/
+*.sql
+*.backup*
+.git/

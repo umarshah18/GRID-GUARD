@@ -31,3 +31,7 @@ Thumbs.db
 # IDE files
 .vscode/
 .idea/
+.env
+*.backup*
+*.bak
+*.sql

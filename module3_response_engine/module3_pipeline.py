@@ -95,14 +95,20 @@ class ResponsePipeline:
             meter_id=meter_id,
             tier=decision.action.value,
             risk_score=decision.risk_score / 100,
-            details={"description": decision.description},
+            details={
+                "description": decision.description,
+                "ip": payload.get("ip_address", ""),
+                "last_seen": payload.get("timestamp", ""),
+            },
         )
         self.state_manager.cache_risk_score(meter_id, decision.risk_score / 100, ttl_seconds=90)
 
-        if decision.action.value == "FULL_ISOLATION":
+        manually_released = bool(self.state_manager.redis.get(f"meter:released:{meter_id}")) if self.state_manager.redis else False
+        if decision.action.value == "FULL_ISOLATION" and not manually_released:
             self.state_manager.mark_meter_isolated(meter_id)
             self.logger.set_meter_state(meter_id, "QUARANTINE")
             print(f"[Pipeline] Marked {meter_id} as isolated")
+
 
 
 if __name__ == "__main__":

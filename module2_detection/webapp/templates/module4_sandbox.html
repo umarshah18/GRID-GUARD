@@ -28,7 +28,7 @@
         <div class="nav-label">System</div>
         <a href="/sandbox" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Sandbox Env</a>
         <a href="/ids-ips" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>IDS/IPS Responses</a>
-        <a href="#" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
+        <a href="/settings" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings</a>
       </div>
     </div>
   </nav>
@@ -103,6 +103,35 @@
     </div>
   </div>
 </div>
+
+    <div class="card fade-in" style="margin-top:24px;">
+      <div class="card-header">
+        <span class="card-title">Sandbox Session History</span>
+        <span style="font-size:0.7rem;color:var(--text-muted);">Module 6 — Threat Intelligence Store</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Meter IP</th><th>Risk</th><th>Tier</th><th>Status</th><th>Started</th><th>Duration</th><th>Details</th></tr></thead>
+          <tbody id="m6-session-tbody"><tr><td colspan="8" style="text-align:center;padding:20px;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card fade-in" id="m6-detail-panel" style="margin-top:24px;display:none;">
+      <div class="card-header">
+        <span class="card-title" id="m6-detail-title">Threat Indicators</span>
+        <button class="btn btn-outline" style="font-size:0.7rem;padding:4px 10px;" onclick="closeM6Detail()">&#x2715; Close</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;">
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;">Threat Indicators</div>
+          <div id="m6-indicators-list" style="font-family:monospace;font-size:0.8rem;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;">Interactions Log</div>
+          <div id="m6-interactions-list" style="font-family:monospace;font-size:0.8rem;max-height:300px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
 <script src="{{ url_for('static', filename='js/module4_sandbox.js') }}"></script>
 </body>
 </html>
